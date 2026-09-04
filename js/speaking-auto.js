@@ -7,7 +7,7 @@
 // ═══════════════════════════════════════════════════
 (function () {
   var GH_USER = 'sandeephakki';
-  var REPO = 'hakki-in';
+  var REPO = 'hakki';
   var FOLDER = 'assets/speaking';
 
   var SpeakingAuto = window.SpeakingAuto = {};
