@@ -291,9 +291,25 @@
     });
   }
 
+  function startAutoScroll(container) {
+    var paused = false;
+    container.addEventListener('mouseenter', function () { paused = true; });
+    container.addEventListener('mouseleave', function () { paused = false; });
+    container.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+    setInterval(function () {
+      if (paused) return;
+      var firstImg = container.querySelector('img');
+      if (!firstImg) return;
+      var step = firstImg.offsetWidth + 12; // width + gap
+      var atEnd = container.scrollLeft + container.clientWidth >= container.scrollWidth - 5;
+      container.scrollTo({ left: atEnd ? 0 : container.scrollLeft + step, behavior: 'smooth' });
+    }, 1000);
+  }
+
   ROUTER.register('home', function () {
     var grid = document.getElementById('speakingGrid');
     bindLightbox(grid); // covers the hard-coded fallback photos already in the DOM
+    startAutoScroll(grid);
 
     SpeakingAuto.load(function (images) {
       if (!images || !images.length) return; // API failed or empty — keep fallback markup as-is
