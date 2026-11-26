@@ -49,7 +49,8 @@
     // A brand-new app needs ZERO edits here — just tag its repo.
     projects: {
       spendna: { name: 'Spend-na', url: 'https://www.spendna.in/', desc: 'Personal finance tracker — your money, your device. Offline-first, no accounts.', icon: 'assets/icons/spendna-icon.png', repo: 'sandeephakki/spend-na' },
-      studin:  { name: 'Student Insight', url: 'https://studin.in/', desc: 'Privacy-first, in-browser student analytics for schools.', icon: 'assets/icons/studin-icon.png', repo: 'sandeephakki/student-insight' }
+      studin:  { name: 'Student Insight', url: 'https://studin.in/', desc: 'Privacy-first, in-browser student analytics for schools.', icon: 'assets/icons/studin-icon.png', repo: 'sandeephakki/student-insight' },
+      soexpens: { name: 'SoExpens', url: 'https://sandeephakki.github.io/SoExpens/', desc: 'Simple apartment/society expense tracker with a shareable monthly report image.', icon: 'assets/icons/soexpens-icon.png', repo: 'sandeephakki/SoExpens' }
     }
   };
 
