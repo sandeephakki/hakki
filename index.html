@@ -255,6 +255,7 @@
           '<div class="actions">' +
             '<a class="btn primary" href="' + p.url + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open App</a>' +
             '<button class="btn ghost" type="button" data-readme="' + key + '">View README</button>' +
+            '<button class="btn ghost" type="button" data-share="' + key + '">Share</button>' +
           '</div>' +
         '</div>';
     });
@@ -263,6 +264,53 @@
       card.addEventListener('click', function () {
         README.open(stored[card.getAttribute('data-key')]);
       });
+    });
+    grid.querySelectorAll('[data-share]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        shareApp(stored[btn.getAttribute('data-share')]);
+      });
+    });
+  }
+
+  // ── Share: native share sheet on phones, link/social sheet elsewhere ──
+  function shareApp(p) {
+    var text = p.name + ' — ' + p.desc;
+    if (navigator.share) {
+      navigator.share({ title: p.name, text: text, url: p.url }).catch(function () {});
+      return;
+    }
+    var u = encodeURIComponent(p.url), t = encodeURIComponent(text);
+    var targets = [
+      ['WhatsApp', 'https://wa.me/?text=' + t + '%20' + u],
+      ['X / Twitter', 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u],
+      ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u],
+      ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u],
+      ['Telegram', 'https://t.me/share/url?url=' + u + '&text=' + t],
+      ['Email', 'mailto:?subject=' + encodeURIComponent(p.name) + '&body=' + t + '%20' + u]
+    ];
+    var ov = document.createElement('div');
+    ov.className = 'share-overlay';
+    ov.innerHTML = '<div class="share-panel"><div class="share-head"><h3>Share ' + p.name + '</h3>' +
+      '<button class="rclose" aria-label="Close">✕</button></div>' +
+      '<div class="share-url">' + p.url + '</div>' +
+      '<div class="share-grid">' +
+        '<button class="btn primary" type="button" data-copy>Copy link</button>' +
+        targets.map(function (x) {
+          return '<a class="btn ghost" href="' + x[1] + '" target="_blank" rel="noopener">' + x[0] + '</a>';
+        }).join('') +
+      '</div></div>';
+    document.body.appendChild(ov);
+    function close() { ov.remove(); document.removeEventListener('keydown', onKey); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    ov.addEventListener('click', function (e) { if (e.target === ov || e.target.classList.contains('rclose')) close(); });
+    ov.querySelector('[data-copy]').addEventListener('click', function (e) {
+      var b = e.target;
+      function done() { b.textContent = 'Copied ✓'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(p.url).then(done, function () { window.prompt('Copy this link:', p.url); });
+      } else { window.prompt('Copy this link:', p.url); }
     });
   }
 
